@@ -1,54 +1,45 @@
-name: Build Android APK
+name
+:
+Build Android APK
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+Copy path
 
-jobs:
-  build:
-    runs-on: ubuntu-22.04
+on
+:
 
-    steps:
-      - name: Stiahnuť repozitár
-        uses: actions/checkout@v4
+Copy path
 
-      - name: Nastaviť Python 3.10
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
+push
+:
 
-      - name: Nainštalovať systémové závislosti pre Buildozer
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            git zip unzip openjdk-17-jdk python3-pip autoconf libtool \
-            pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev \
-            libtinfo5 cmake libffi-dev libssl-dev libltdl-dev automake \
-            ccache
+Copy path
 
-      - name: Cache pre Buildozer a Android SDK/NDK
-        uses: actions/cache@v4
-        with:
-          path: |
-            .buildozer
-            ~/.buildozer
-          key: ${{ runner.os }}-buildozer-${{ hashFiles('buildozer.spec') }}
-          restore-keys: |
-            ${{ runner.os }}-buildozer-
+branches
+:
+2 položky
 
-      - name: Nainštalovať Buildozer a Cython
-        run: |
-          python -m pip install --upgrade pip
-          pip install --upgrade buildozer "cython<3.0"
+Copy path
+workflow_dispatch
+:
+null
 
-      - name: Skompilovať debug APK
-        run: |
-          yes | buildozer -v android debug
+Copy path
 
-      - name: Nahrať výsledné APK ako artefakt
-        uses: actions/upload-artifact@v4
-        with:
-          name: ultrazvuk-apk
-          path: bin/*.apk
-          if-no-files-found: error
+jobs
+:
+
+Copy path
+
+build
+:
+
+Copy path
+runs-on
+:
+ubuntu-22.04
+
+Copy path
+
+steps
+:
+7 položiek

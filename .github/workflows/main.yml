@@ -1,21 +1,6 @@
 on
 :
-
-Copy path
-
-push
-:
-
-Copy path
-
-branches
-:
-2 položky
-
-Copy path
 workflow_dispatch
-:
-null
 
 Copy path
 
@@ -36,4 +21,4 @@ Copy path
 
 steps
 :
-7 položiek
+1 položka
